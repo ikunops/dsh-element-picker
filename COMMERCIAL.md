@@ -37,6 +37,12 @@ Copyright (c) 2026 ikunops. All rights reserved.
 
 ## 3. 如何申请
 
-在本仓库开一个 issue（标题以 `commercial license` 开头），或通过 GitHub 账号 [@ikunops](https://github.com/ikunops) 联系。授权范围、价格与形式按实际使用情况单独约定，以双方签署的书面协议为准。
+三种方式任选其一：
+
+- **开 issue**：<https://github.com/ikunops/dsh-element-picker/issues/new?title=commercial%20license%3A%20> —— 标题以 `commercial license` 开头，写明用途、部署方式、是否需要闭源分发。
+- **发邮件**：**308492886@qq.com** —— 主题写 `commercial license`。
+- **GitHub**：通过账号 [@ikunops](https://github.com/ikunops) 联系。
+
+授权范围、价格与形式按实际使用情况单独约定，以双方签署的书面协议为准。
 
 语言版本如有歧义，以中文为准；本文件本身不构成授权，授权以双方签署的协议为准。

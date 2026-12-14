@@ -206,4 +206,7 @@ Dual-licensed, pick one:
 - **Commercial license** — paid, if you want to keep your changes closed. See
   [`COMMERCIAL.md`](COMMERCIAL.md).
 
+Commercial-license contact: **308492886@qq.com**, or open an issue titled
+`commercial license` in this repository.
+
 Copyright (c) 2026 ikunops.
