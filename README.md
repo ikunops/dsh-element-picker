@@ -120,6 +120,22 @@ Recovering a sprite's own text would need three.js hooks installed before the
 page builds its scene, which the picker (injected when picking starts) is too
 late for.
 
+### When the labels are there but switched off
+
+A responsive screen rearranges itself for the viewport it is given, and the usual
+way is `display: none` on the whole label layer: the drawing stays, its captions
+leave layout, and a pick can only name the bitmap. The sidebar's default width is
+narrow enough to trigger that on a wide dashboard — measured on one such page, a
+760×736 sidebar had 352 of its labels switched off and painted no caption at the
+click point, while the same page at 1600×900 reported `A05 · DATA_OPS` and
+`A08 · DEPLOY` right away.
+
+That case now says so instead of looking broken: when a canvas pick finds no
+label at all and the page keeps a caption layer switched off next to that canvas,
+the record carries `隐藏标签 352 · …` / `labels hidden 352 · …` and names the
+width as the cause. The fix is the window, not the picker — widen the sidebar
+(around 800px was enough on the page tested) and pick again.
+
 ## What each pick records
 
 The record exists for one purpose: let the model know exactly which piece of the
@@ -152,6 +168,9 @@ css background-color: rgb(36, 123, 191) · padding: 8px 16px · border-radius: 6
 - **The drawing line** carries a canvas's `aria-label` or `title`; **text over
   it** lists the DOM labels whose box covers the click; **labels nearby** lists
   the closest ones (at most three, within 160px) when nothing covers it.
+- **The hidden-labels line** appears only when a canvas pick found no label at
+  all and the page keeps a caption layer switched off beside that canvas: it
+  counts them and names the width as the cause. See the section above.
 - **The second-layer line** appears when there is a node below the pick, and says
   which of the two things it is: `外层容器` / `outer container` when it is the box
   the element already sits in, `被遮挡的下层` / `layer under it` when it is a
@@ -166,6 +185,9 @@ instruction.
 
 - **Desktop only.** In a `dsh web` page the sidebar browser is a sandboxed
   cross-origin iframe. No plugin can read its DOM, so the button stays disabled.
+- **A narrow sidebar can hide a page's labels.** A responsive page may switch its
+  caption layer off at that width; the pick then names the canvas and says
+  `隐藏标签 N` / `labels hidden N`. Widen the sidebar and pick again.
 - The picker runs inside the page you are browsing. It suppresses the picked
   element's default action, but a page's own capture handler can still act.
 - The record is a snapshot; it does not follow later page changes. Ancestors,
@@ -185,4 +207,3 @@ Dual-licensed, pick one:
   [`COMMERCIAL.md`](COMMERCIAL.md).
 
 Copyright (c) 2026 ikunops.
-

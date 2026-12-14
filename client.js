@@ -24,6 +24,8 @@ window.__ModuleLoader__.load({
       modelPainted: 'painted',
       modelOverlay: 'text over it',
       modelNear: 'labels nearby',
+      modelLabelsHidden: 'labels hidden',
+      modelLabelsHiddenHint: 'the page switched its text labels off at this width — widen the sidebar (about 800px was enough here) and pick again',
       modelBelowOuter: 'outer container',
       modelBelowLayer: 'layer under it',
       modelSize: 'size',
@@ -45,6 +47,8 @@ window.__ModuleLoader__.load({
       modelPainted: '绘制文本',
       modelOverlay: '其上文字',
       modelNear: '附近标签',
+      modelLabelsHidden: '隐藏标签',
+      modelLabelsHiddenHint: '页面在当前宽度下把文字标签层关掉了——把侧栏拉宽（这里 800px 就够）再选一次，标签就会回来',
       modelBelowOuter: '外层容器',
       modelBelowLayer: '被遮挡的下层',
       modelSize: '尺寸',
@@ -483,6 +487,78 @@ window.__ModuleLoader__.load({
       }
 
       /**
+       * How many text labels the page keeps next to the drawing but switched
+       * off.
+       *
+       * A responsive screen rearranges itself for a narrow viewport, and the
+       * usual way is `display: none` on the whole label layer: the drawing stays,
+       * its captions leave layout, and a pick can only name the bitmap. Counting
+       * them is what turns a bare pick into an explanation — the labels exist,
+       * the width is what hid them.
+       */
+      function hiddenLabelCount(canvas) {
+        // The labels sit next to the canvas in the same container, so that
+        // container is the scope. A page that mounts the drawing in a shadow
+        // root leaves the canvas as a direct child of the root, where there is
+        // no `parentElement` — the root itself, reached through its host, is
+        // then the scope.
+        let nodes = null
+        const parent = canvas.parentElement
+        if (parent !== null && parent !== undefined) {
+          try {
+            nodes = parent.querySelectorAll('*')
+          } catch (error) {
+            void error
+            return 0
+          }
+        } else {
+          let root = null
+          try {
+            root = typeof canvas.getRootNode === 'function' ? canvas.getRootNode() : null
+          } catch (error) {
+            void error
+          }
+          if (root === null || root === undefined || root.host === undefined) return 0
+          try {
+            nodes = root.querySelectorAll('*')
+          } catch (error) {
+            void error
+            return 0
+          }
+        }
+        let count = 0
+        for (const node of nodes) {
+          if (node === canvas) continue
+          const tag = node.tagName
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'CANVAS') continue
+          // Only the node's own text, as in the overlay scan: a wrapper repeats
+          // its children's text and would be counted again.
+          let own = ''
+          for (const child of node.childNodes) {
+            if (child.nodeType !== 3) continue
+            const value = String(child.textContent || '').trim()
+            if (value !== '') own = own === '' ? value : own + ' ' + value
+          }
+          if (own === '') continue
+          // `display` on the node alone is not enough: a label inside a hidden
+          // layer still computes to `block` while it occupies no box at all.
+          let rendered = true
+          try {
+            if (typeof node.checkVisibility === 'function') rendered = node.checkVisibility()
+            else {
+              const box = node.getBoundingClientRect()
+              rendered = box.width >= 1 && box.height >= 1
+            }
+          } catch (error) {
+            void error
+            rendered = true
+          }
+          if (!rendered) count += 1
+        }
+        return count
+      }
+
+      /**
        * A canvas is one bitmap, so the element a person points at and the thing
        * they mean are two different objects: the point is where a label, a bar,
        * or a number was drawn. Nothing below the bitmap can be hit-tested, but
@@ -513,6 +589,19 @@ window.__ModuleLoader__.load({
           const found = overlayTextAt(point, canvas)
           if (Array.isArray(found.over) && found.over.length > 0) note.over = found.over
           if (Array.isArray(found.near) && found.near.length > 0) note.near = found.near
+          // Nothing visible over the drawing is the expected answer when the page
+          // itself gave up on labels at this width: it hides its label layer and
+          // paints fewer strings, so the canvas is all that is left. Counting the
+          // hidden ones tells "this page has no labels" apart from "they are here,
+          // switched off", which is the difference between a page fact and a
+          // window fact.
+          if (note.over === undefined && note.near === undefined) {
+            const hidden = hiddenLabelCount(canvas)
+            // One hidden tooltip is not a layout decision; a whole caption layer
+            // is. The threshold keeps an ordinary page from being described as
+            // width-limited.
+            if (hidden >= 8) note.hidden = hidden
+          }
         }
         return note
       }
@@ -1236,6 +1325,14 @@ window.__ModuleLoader__.load({
       const near = Array.isArray(extra.near) ? extra.near : []
       if (over.length === 0 && near.length > 0) {
         lines.push(translate('modelNear') + ' ' + near.join(' · '))
+      }
+      // A pick that found no label at all on a page that keeps hundreds of them
+      // switched off is a width problem, not an unlabelled drawing: say so, or
+      // the record reads as if the canvas were the whole page.
+      if (over.length === 0 && near.length === 0
+        && typeof extra.hidden === 'number' && extra.hidden > 0) {
+        lines.push(translate('modelLabelsHidden') + ' ' + String(extra.hidden)
+          + ' · ' + translate('modelLabelsHiddenHint'))
       }
       if (typeof extra.below === 'string' && extra.below !== '') {
         // The second layer is either the box the element already sits in or a
