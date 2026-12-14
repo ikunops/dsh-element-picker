@@ -125,13 +125,13 @@ late for.
 The record exists for one purpose: let the model know exactly which piece of the
 page is meant. So it is short — five lines for a typical element:
 
-```
+````
 页面元素 `section#orders > div.card:nth-of-type(2) > button#save.btn` · 120×36 @ (320,480) · https://example.com/orders
 css background-color: rgb(36, 123, 191) · padding: 8px 16px · border-radius: 6px · font-size: 14px
 ```html
 <button id="save" class="btn" type="button">Save changes</button>
 ```
-```
+````
 
 - **The identity line** carries the CSS selector, the box size and viewport
   position, and the page address. The selector is verified against the live DOM
