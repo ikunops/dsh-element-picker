@@ -18,7 +18,9 @@ folder in the profile by path. It targets DSH `^0.3.0-rc.1` (declared in
 ## Use
 
 1. Open a page in the right sidebar **Browser** tab.
-2. Click **Pick element** under the composer.
+2. Click **Pick element** under the composer. In a New Session (before the
+   first message is sent) the composer dock is not shown, so the button sits
+   in the New Session row above the composer instead — the same button.
 3. Click the element in the page. It is added to the draft as a quote chip, and
    the picker stays armed, so you can add several elements.
 4. Press `Esc`, or click **Pick element** again, to stop.

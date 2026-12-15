@@ -1579,6 +1579,23 @@ window.__ModuleLoader__.load({
           label: () => translate('button'),
           locale: NS,
         }, PickerButton)))
+        // The shipped InputBar renders the composer dock only while its variant
+        // is 'composer'. A New Session is a blank Session shown as the Hero
+        // (variant 'hero'), so the dock — this button and the shipped speed and
+        // cache widgets alike — is absent until the first message is sent.
+        // The Hero's New Session row stays rendered with a Session (the
+        // workspace chip row, right side) and receives the same standard props
+        // (useInput, inputActions), so the picker can also be reached there and
+        // the element can be inserted before the conversation has started.
+        // The two seats exclude each other: the row exists only in the hero,
+        // the dock only outside it.
+        ctx.effect(() => ctx.slots.inject('conversation.hero.options', () => ctx.slots.register({
+          name: 'conversation.hero.options',
+          id: 'element-picker',
+          order: 10,
+          label: () => translate('button'),
+          locale: NS,
+        }, PickerButton)))
       },
     }
   },
