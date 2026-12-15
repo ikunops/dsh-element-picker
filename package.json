@@ -4,6 +4,7 @@
   "private": true,
   "license": "AGPL-3.0-only",
   "author": "ikunops <308492886@qq.com>",
+  "engines": { "dsh": "^0.3.0-rc.1" },
   "type": "module",
   "description": "Pick an element in the Desktop sidebar browser and quote its markup, selector, and computed styles into the composer draft.",
   "exports": {

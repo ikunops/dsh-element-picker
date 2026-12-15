@@ -6,7 +6,8 @@ naming the element you mean. This plugin turns one click into that naming.
 ## Install
 
 This is a DeepSeek Harness Desktop plugin — it is not an npm package, so put the
-folder in the profile by path. In `~/.dsh/profiles/desktop`:
+folder in the profile by path. It targets DSH `^0.3.0-rc.1` (declared in
+`engines.dsh`). In `~/.dsh/profiles/desktop`:
 
 1. Clone this repo somewhere, for example `C:/src/dsh-element-picker`.
 2. Add it to `dependencies` in that profile's `package.json`:
