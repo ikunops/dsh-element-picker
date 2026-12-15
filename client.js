@@ -1521,7 +1521,7 @@ window.__ModuleLoader__.load({
             onClick: () => { toggle(props.inputActions) },
           },
           icon,
-          React.createElement('span', null, label),
+          React.createElement('span', { className: 'dsh-element-picker__label' }, label),
         ),
         noticeKey === null
           ? null
@@ -1534,12 +1534,16 @@ window.__ModuleLoader__.load({
       const style = document.createElement('style')
       style.id = STYLE_ID
       style.textContent = [
-        '.dsh-element-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0;}',
+        '.dsh-element-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0;',
+        'min-width:0;max-width:100%;}',
         '.dsh-element-picker__button{display:inline-flex;align-items:center;gap:6px;',
-        'height:24px;padding:0 9px;border-radius:999px;cursor:pointer;',
+        'min-width:0;max-width:100%;height:24px;padding:0 9px;border-radius:999px;cursor:pointer;',
+        'white-space:nowrap;',
         'border:1px solid var(--dsw-alias-border-l1);background:transparent;',
         'color:var(--dsw-alias-label-secondary);',
         'font:500 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;}',
+        '.dsh-element-picker__button>svg{flex:none;}',
+        '.dsh-element-picker__label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
         '.dsh-element-picker__button:hover:not(:disabled){',
         'color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l2);}',
         '.dsh-element-picker__button:disabled{opacity:.45;cursor:default;}',

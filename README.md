@@ -27,6 +27,10 @@ folder in the profile by path. It targets DSH `^0.3.0-rc.1` (declared in
 
 The draft is not sent; edit around the quotes and send when ready.
 
+When the sidebar is widened and the composer dock runs short of room, the
+picker button keeps its icon and shortens its label with an ellipsis, just like
+the two statistics pills beside it — the text never stacks vertically.
+
 **Alt+click** reaches the next layer down at the cursor. Pages that stack a
 bitmap or a transparent overlay over real markup show only the top layer to a
 normal click.
